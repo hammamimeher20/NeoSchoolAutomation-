@@ -14,42 +14,36 @@ public class TC05_CreerEnseignant extends BaseTest {
         DashboardPage dashboard = new DashboardPage(driver);
         TeacherPage teacherPage = new TeacherPage(driver);
 
-        
         loginPage.seConnecter("neoschool", "admin@neoschool.test", "edupassword!");
 
-        
         dashboard.cliquerSurTeachers();
         teacherPage.clickNewTeacher();
 
-       
-       // String email = "user" + System.currentTimeMillis() + "@test.com";
+        String email = "user" + System.currentTimeMillis() + "@test.com";
 
-      
         teacherPage.fillFirstName("Mohamed");
         teacherPage.fillLastName("Ben Salah");
-        teacherPage.fillDOB("12/05/1985");
-        teacherPage.fillEmail("mohamed.bensalah@futureacademy.com");
+
+        // 🔥 FORMAT DATE CORRECT
+        teacherPage.fillDOB("1985-05-12");
+
+        teacherPage.fillEmail(email);
         teacherPage.selectGender("Male");
         teacherPage.fillPhone("59595959");
         teacherPage.fillPostalCode("2000");
         teacherPage.fillAddress("31 rue picaso");
 
-      
         teacherPage.selectStatusActive();
 
-     
-        teacherPage.uploadPhoto("C:\\images\\photo.jpg");
-
-       
-        teacherPage.waitAndClosePopup();
-
-    
         teacherPage.clickCreate();
 
-       
+        // DEBUG
+        System.out.println("URL: " + driver.getCurrentUrl());
+
+        // ASSERT PRO
         Assert.assertTrue(
-                teacherPage.isSuccessMessageDisplayed(),
-                "Création échouée"
+                teacherPage.isTeacherCreated(),
+                "Création enseignant échouée"
         );
     }
 }

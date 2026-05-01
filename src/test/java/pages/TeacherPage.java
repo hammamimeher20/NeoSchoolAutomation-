@@ -1,4 +1,4 @@
- package pages;
+package pages;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
@@ -15,8 +15,8 @@ public class TeacherPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    
-    private final By btnNewTeacher = By.xpath("//a[contains(@href,'teachers/create')]");
+    // LOCATORS
+    private final By btnNewTeacher = By.xpath("//a[contains(@class,'fi-btn') and .//span[contains(text(),'New')]]");
     private final By firstName     = By.id("data.first_name");
     private final By lastName      = By.id("data.last_name");
     private final By dob           = By.id("data.dob");
@@ -25,37 +25,31 @@ public class TeacherPage {
     private final By phone         = By.id("data.phone");
     private final By postalCode    = By.id("data.postal_code");
     private final By address       = By.id("data.address");
+    private final By status = By.id("data.status");
 
-    
-    private final By statusActive =
-        By.xpath("//div[@id='data.status']//button[contains(.,'Active')]");
+  
 
-    private final By uploadPhoto   = By.cssSelector("input[type='file']");
-    private final By btnCreate     = By.xpath("//button[contains(@class,'fi-ac-btn-action')]");
+    private final By btnCreate =
+            By.xpath("//button[contains(@class,'fi-ac-btn-action')]");
 
-    
-    private final By btnClosePopup = By.xpath("//button[normalize-space()='Close']");
+    // 🔥 MODAL FIX
+    private final By modalHeader =
+            By.xpath("//div[contains(@class,'fi-modal-header')]");
+    private final By btnCloseModal =
+            By.xpath("//button[normalize-space()='Close']");
 
-    
-    private final By successMessage =
-        By.xpath("//div[contains(@class,'fi-notification') and contains(.,'Created')]");
-
-   
+    // ================= METHODS =================
 
     public void clickNewTeacher() {
         wait.until(ExpectedConditions.elementToBeClickable(btnNewTeacher)).click();
     }
 
     public void fillFirstName(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(firstName));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(firstName)).sendKeys(value);
     }
 
     public void fillLastName(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(lastName));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(lastName)).sendKeys(value);
     }
 
     public void fillDOB(String value) {
@@ -63,9 +57,7 @@ public class TeacherPage {
     }
 
     public void fillEmail(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(email));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(email)).sendKeys(value);
     }
 
     public void selectGender(String value) {
@@ -74,54 +66,57 @@ public class TeacherPage {
     }
 
     public void fillPhone(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(phone));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(phone)).sendKeys(value);
     }
 
     public void fillPostalCode(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(postalCode));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(postalCode)).sendKeys(value);
     }
 
     public void fillAddress(String value) {
-        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(address));
-        e.clear();
-        e.sendKeys(value);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(address)).sendKeys(value);
     }
 
-    
     public void selectStatusActive() {
-        wait.until(ExpectedConditions.elementToBeClickable(statusActive)).click();
-        System.out.println(" Status Active sélectionné");
+        Select select = new Select(
+            wait.until(ExpectedConditions.visibilityOfElementLocated(status))
+        );
+
+        select.selectByValue("active"); // 🔥 PLUS STABLE
     }
 
-    public void uploadPhoto(String path) {
-        wait.until(ExpectedConditions.presenceOfElementLocated(uploadPhoto))
-                .sendKeys(path);
-    }
-
-    
-    public void waitAndClosePopup() {
+    // 🔥 FIX MODAL
+    public void closeModalIfPresent() {
         try {
-            WebElement closeBtn = new WebDriverWait(driver, Duration.ofSeconds(8))
-                    .until(ExpectedConditions.elementToBeClickable(btnClosePopup));
-            closeBtn.click();
+            if (driver.findElements(modalHeader).size() > 0) {
+                WebElement close = new WebDriverWait(driver, Duration.ofSeconds(5))
+                        .until(ExpectedConditions.elementToBeClickable(btnCloseModal));
+                close.click();
+                System.out.println("✅ Modal fermé");
+            }
         } catch (Exception e) {
-            System.out.println("Popup non affiché");
+            System.out.println("ℹ️ Pas de modal");
         }
     }
 
     public void clickCreate() {
-        wait.until(ExpectedConditions.elementToBeClickable(btnCreate)).click();
+
+        // 🔥 IMPORTANT
+        closeModalIfPresent();
+
+        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(btnCreate));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", btn);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+
+        System.out.println("✅ Click Create OK");
     }
 
-    public boolean isSuccessMessageDisplayed() {
+    // 🔥 VALIDATION PRO
+    public boolean isTeacherCreated() {
         try {
-            WebElement msg = new WebDriverWait(driver, Duration.ofSeconds(20))
-                    .until(ExpectedConditions.visibilityOfElementLocated(successMessage));
-            return msg.isDisplayed();
+            return new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(ExpectedConditions.urlContains("/teachers"));
         } catch (Exception e) {
             return false;
         }

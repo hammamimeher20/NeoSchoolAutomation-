@@ -1,8 +1,7 @@
-package pages;
+ package pages;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-
 import java.time.Duration;
 
 public class LoginPage {
@@ -15,56 +14,68 @@ public class LoginPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    // Locators
-    private final By schoolCode = By.id("data.school_code");
-    private final By email      = By.id("data.email");
-    private final By password   = By.id("data.password");
-    private final By btnLogin   = By.xpath("//button[normalize-space()='Sign in']");
+    // Locators réels inspectés
+    private final By champSchoolCode = By.id("data.school_code");
+    private final By champEmail      = By.id("data.email");
+    private final By champMotDePasse = By.id("data.password");
+    private final By boutonLogin     = By.xpath("//button[normalize-space()='Sign in']");
+    private final By titreDashboard  = By.xpath("//h1[contains(@class,'fi-header-heading') and contains(text(),'Admin Dashboard')]");
 
-    // Utils waits
-    private WebElement waitVisible(By locator) {
+    private WebElement waitForVisibility(By locator) {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    private WebElement waitClickable(By locator) {
+    private WebElement waitForClickability(By locator) {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    // Vérifications page login
+    public boolean isSchoolCodeAffiche() {
+        return waitForVisibility(champSchoolCode).isDisplayed();
+    }
+
+    public boolean isEmailAffiche() {
+        return waitForVisibility(champEmail).isDisplayed();
+    }
+
+    public boolean isMotDePasseAffiche() {
+        return waitForVisibility(champMotDePasse).isDisplayed();
+    }
+
+    public boolean isBoutonLoginAffiche() {
+        return waitForVisibility(boutonLogin).isDisplayed();
+    }
+
     // Actions
-    public void enterSchoolCode(String value) {
-        WebElement e = waitVisible(schoolCode);
+    public void entrerSchoolCode(String valeur) {
+        WebElement e = waitForVisibility(champSchoolCode);
         e.clear();
-        e.sendKeys(value);
+        e.sendKeys(valeur);
     }
 
-    public void enterEmail(String value) {
-        WebElement e = waitVisible(email);
+    public void entrerEmail(String valeur) {
+        WebElement e = waitForVisibility(champEmail);
         e.clear();
-        e.sendKeys(value);
+        e.sendKeys(valeur);
     }
 
-    public void enterPassword(String value) {
-        WebElement e = waitVisible(password);
+    public void entrerMotDePasse(String valeur) {
+        WebElement e = waitForVisibility(champMotDePasse);
         e.clear();
-        e.sendKeys(value);
+        e.sendKeys(valeur);
     }
 
-    public void clickLogin() {
-        waitClickable(btnLogin).click();
-        System.out.println("✅ Bouton login cliqué");
+    public void cliquerSurLogin() {
+        waitForClickability(boutonLogin).click();
     }
 
-    // 🔥 Méthode métier complète
-    public void seConnecter(String code, String mail, String pass) {
-        enterSchoolCode(code);
-        enterEmail(mail);
-        enterPassword(pass);
-        clickLogin();
-
-        // 🔥 attendre redirection (important)
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.urlContains("dashboard"));
-
-        System.out.println("✅ Connexion réussie");
+    // Méthode métier complète
+    public void seConnecter(String schoolCode, String email, String motDePasse) {
+        entrerSchoolCode(schoolCode);
+        entrerEmail(email);
+        entrerMotDePasse(motDePasse);
+        cliquerSurLogin();
+        // attendre le titre Admin Dashboard
+        wait.until(ExpectedConditions.visibilityOfElementLocated(titreDashboard));
     }
 }

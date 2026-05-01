@@ -1,83 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-05-01T01:00:45 GMT+01:00" name="Default suite" finished-at="2026-05-01T01:01:24 GMT+01:00" duration-ms="38674">
+  <suite started-at="2026-05-02T00:47:05 GMT+01:00" name="Default suite" finished-at="2026-05-02T00:47:28 GMT+01:00" duration-ms="22466">
     <groups>
     </groups>
-    <test started-at="2026-05-01T01:00:45 GMT+01:00" name="Default test" finished-at="2026-05-01T01:01:24 GMT+01:00" duration-ms="38674">
+    <test started-at="2026-05-02T00:47:05 GMT+01:00" name="Default test" finished-at="2026-05-02T00:47:28 GMT+01:00" duration-ms="22466">
       <class name="tests.TC05_CreerEnseignant">
-        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-01T01:00:45 GMT+01:00" name="beforeSuite" finished-at="2026-05-01T01:00:45 GMT+01:00" duration-ms="408" status="PASS">
+        <test-method is-config="true" signature="beforeSuite()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-02T00:47:05 GMT+01:00" name="beforeSuite" finished-at="2026-05-02T00:47:05 GMT+01:00" duration-ms="396" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- beforeSuite -->
-        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-01T01:00:45 GMT+01:00" name="setUp" finished-at="2026-05-01T01:00:55 GMT+01:00" duration-ms="10177" status="PASS">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-02T00:47:05 GMT+01:00" name="setUp" finished-at="2026-05-02T00:47:14 GMT+01:00" duration-ms="8525" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="TC05_creerEnseignant()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-01T01:00:56 GMT+01:00" name="TC05_creerEnseignant" finished-at="2026-05-01T01:01:23 GMT+01:00" duration-ms="27709" status="FAIL">
-          <exception class="org.openqa.selenium.NoSuchElementException">
-            <message>
-              <![CDATA[Cannot locate option with text: Active
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
-Build info: version: '4.43.0', revision: 'dd0f534'
-System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.2'
-Driver info: driver.version: unknown]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[org.openqa.selenium.NoSuchElementException: Cannot locate option with text: Active
-For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
-Build info: version: '4.43.0', revision: 'dd0f534'
-System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '25.0.2'
-Driver info: driver.version: unknown
-at org.openqa.selenium.support.ui.Select.selectByVisibleText(Select.java:400)
-at org.openqa.selenium.support.ui.Select.selectByVisibleText(Select.java:128)
-at pages.TeacherPage.selectStatus(TeacherPage.java:92)
-at tests.TC05_CreerEnseignant.TC05_creerEnseignant(TC05_CreerEnseignant.java:40)
-at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
-at java.base/java.lang.reflect.Method.invoke(Method.java:565)
-at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
-at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:664)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:228)
-at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:961)
-at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:201)
-at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
-at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
-at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-at org.testng.TestRunner.privateRun(TestRunner.java:819)
-at org.testng.TestRunner.run(TestRunner.java:619)
-at org.testng.SuiteRunner.runTest(SuiteRunner.java:443)
-at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:437)
-at org.testng.SuiteRunner.privateRun(SuiteRunner.java:397)
-at org.testng.SuiteRunner.run(SuiteRunner.java:336)
-at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-at org.testng.TestNG.runSuitesSequentially(TestNG.java:1301)
-at org.testng.TestNG.runSuitesLocally(TestNG.java:1228)
-at org.testng.TestNG.runSuites(TestNG.java:1134)
-at org.testng.TestNG.run(TestNG.java:1101)
-at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-]]>
-            </full-stacktrace>
-          </exception> <!-- org.openqa.selenium.NoSuchElementException -->
+        <test-method signature="TC05_creerEnseignant()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-02T00:47:14 GMT+01:00" name="TC05_creerEnseignant" finished-at="2026-05-02T00:47:27 GMT+01:00" duration-ms="13316" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- TC05_creerEnseignant -->
-        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-01T01:01:23 GMT+01:00" name="tearDown" finished-at="2026-05-01T01:01:24 GMT+01:00" duration-ms="697" status="PASS">
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-02T00:47:27 GMT+01:00" name="tearDown" finished-at="2026-05-02T00:47:28 GMT+01:00" duration-ms="543" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=TC05_creerEnseignant status=FAILURE method=TC05_CreerEnseignant.TC05_creerEnseignant()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7] output={null}]]]>
+                <![CDATA[[TestResult name=TC05_creerEnseignant status=SUCCESS method=TC05_CreerEnseignant.TC05_creerEnseignant()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7] output={null}]]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-        <test-method is-config="true" signature="afterSuite()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-01T01:01:24 GMT+01:00" name="afterSuite" finished-at="2026-05-01T01:01:25 GMT+01:00" duration-ms="830" status="PASS">
+        <test-method is-config="true" signature="afterSuite()[pri:0, instance:tests.TC05_CreerEnseignant@5e0826e7]" started-at="2026-05-02T00:47:28 GMT+01:00" name="afterSuite" finished-at="2026-05-02T00:47:28 GMT+01:00" duration-ms="3" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- afterSuite -->

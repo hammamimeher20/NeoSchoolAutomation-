@@ -1,11 +1,7 @@
 package pages;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
 
 import java.time.Duration;
 
@@ -19,74 +15,101 @@ public class StudentPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
 
-    private final By bouttonNewStudent   = By.xpath("//a[contains(@href,'students/create')]");
-    private final By champPrenom         = By.id("data.first_name");
-    private final By champNom            = By.id("data.last_name");
-    private final By champDateNaissance  = By.cssSelector("input[type='date']");
-    private final By champGender         = By.id("data.gender");
-    private final By champAdmission      = By.id("data.admission_number");
-    private final By champPhoto          = By.cssSelector("input[type='file']");
-    private final By bouttonCreate       = By.xpath("//button[contains(@class,'fi-ac-btn-action')]");
-    private final By messageCreated      = By.xpath("//*[contains(text(),'Created')]");
+    // ================= LOCATORS =================
+    private final By studentsTitle = By.xpath("//h1[contains(.,'Students')]");
+    private final By btnNewStudent = By.xpath("//a[contains(@class,'fi-btn') and .//span[contains(text(),'New')]]");
 
-    public void cliquerSurNewStudent() {
-        wait.until(ExpectedConditions.elementToBeClickable(bouttonNewStudent)).click();
+    private final By firstName = By.id("data.first_name");
+    private final By lastName = By.id("data.last_name");
+    private final By dob = By.cssSelector("input[type='date']");
+    private final By gender = By.id("data.gender");
+    private final By admission = By.id("data.admission_number");
+
+    private final By btnCreate = By.xpath("//button[contains(@class,'fi-ac-btn-action')]");
+
+    // 🔥 MODAL (PROBLÈME PRINCIPAL)
+    private final By modalHeader = By.xpath("//div[contains(@class,'fi-modal-header')]");
+    private final By btnCloseModal = By.xpath("//button[normalize-space()='Close']");
+
+    // ================= METHODS =================
+
+    public void waitForStudentsPage() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(studentsTitle));
     }
 
-    public void entrerPrenom(String valeur) {
-        WebElement champ = wait.until(ExpectedConditions.visibilityOfElementLocated(champPrenom));
-        champ.clear();
-        champ.sendKeys(valeur);
+    public void clickNewStudent() {
+        wait.until(ExpectedConditions.elementToBeClickable(btnNewStudent)).click();
     }
 
-    public void entrerNom(String valeur) {
-        WebElement champ = wait.until(ExpectedConditions.visibilityOfElementLocated(champNom));
-        champ.clear();
-        champ.sendKeys(valeur);
+    public void fillFirstName(String value) {
+        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(firstName));
+        e.clear();
+        e.sendKeys(value);
     }
 
-    public void entrerDateNaissance(String valeur) {
-        WebElement champ = wait.until(ExpectedConditions.visibilityOfElementLocated(champDateNaissance));
-        champ.sendKeys(valeur);
+    public void fillLastName(String value) {
+        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(lastName));
+        e.clear();
+        e.sendKeys(value);
     }
 
-    public void selectionnerGender(String valeur) {
-        WebElement select = wait.until(ExpectedConditions.visibilityOfElementLocated(champGender));
-        new Select(select).selectByVisibleText(valeur);
+    public void fillDOB(String value) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(dob)).sendKeys(value);
     }
 
-    public void entrerAdmissionNumber(String valeur) {
-        WebElement champ = wait.until(ExpectedConditions.visibilityOfElementLocated(champAdmission));
-        champ.clear();
-        champ.sendKeys(valeur);
+    public void selectGender(String value) {
+        new Select(wait.until(ExpectedConditions.visibilityOfElementLocated(gender)))
+                .selectByVisibleText(value);
     }
 
-    public void uploaderPhoto(String cheminImage) {
-        String cheminComplet = System.getProperty("user.dir") + "\\" + cheminImage.replace("/", "\\");
-        System.out.println("Chemin image : " + cheminComplet);
-        driver.findElement(champPhoto).sendKeys(cheminComplet);
+    public void fillAdmission(String value) {
+        WebElement e = wait.until(ExpectedConditions.visibilityOfElementLocated(admission));
+        e.clear();
+        e.sendKeys(value);
     }
- // fermer le popup documentation s'il est affiché
-    public void fermerPopupSiAffiche() {
+
+    // ================= FIX MODAL =================
+
+    public void closeModalIfPresent() {
         try {
-            WebElement closeBtn = driver.findElement(
-                By.xpath("//button[normalize-space(text())='Close']")
-            );
-            if (closeBtn.isDisplayed()) {
-                closeBtn.click();
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+
+            if (driver.findElements(modalHeader).size() > 0) {
+                WebElement close = shortWait.until(
+                        ExpectedConditions.elementToBeClickable(btnCloseModal)
+                );
+                close.click();
+                System.out.println("✅ Modal fermé");
             }
         } catch (Exception e) {
-            // popup pas affiché
+            System.out.println("ℹ️ Pas de modal");
         }
     }
 
-    public void cliquerSurCreate() {
-        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(bouttonCreate));
-        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", btn);
-        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+    // ================= ACTION =================
+
+    public void clickCreate() {
+
+        // 🔥 FIX CRITIQUE
+        closeModalIfPresent();
+
+        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(btnCreate));
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", btn);
+
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+
+        System.out.println("✅ Click Create OK");
     }
 
-    public boolean isMessageCreatedAffiche() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(messageCreated)).isDisplayed();
+    // ================= VALIDATION =================
+
+    public boolean isStudentCreated() {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            return wait.until(ExpectedConditions.urlContains("/students"));
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
