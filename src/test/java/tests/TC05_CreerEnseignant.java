@@ -24,7 +24,7 @@ public class TC05_CreerEnseignant extends BaseTest {
         teacherPage.fillFirstName("Mohamed");
         teacherPage.fillLastName("Ben Salah");
 
-        // 🔥 FORMAT DATE CORRECT
+        
         teacherPage.fillDOB("1985-05-12");
 
         teacherPage.fillEmail(email);
@@ -37,10 +37,10 @@ public class TC05_CreerEnseignant extends BaseTest {
 
         teacherPage.clickCreate();
 
-        // DEBUG
+        
         System.out.println("URL: " + driver.getCurrentUrl());
 
-        // ASSERT PRO
+        
         Assert.assertTrue(
                 teacherPage.isTeacherCreated(),
                 "Création enseignant échouée"

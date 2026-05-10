@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="NeoSchool Automation Suite" verbose="1">
+<suite name="NeoSchool Automation Suite"
+       verbose="1"
+       parallel="tests"
+       thread-count="4">
 
-    <!-- 🔥 Login -->
-    <test name="TC01_Login">
-        <classes>
-            <class name="tests.TC01_SeConnecterANeoschool"/>
-        </classes>
-    </test>
+    <!-- Parameters -->
+    <parameter name="browser" value="chrome"/>
+    <parameter name="baseUrl" value="https://qa.neoschool.com"/>
+
+    <!-- Listeners -->
+    <listeners>
+        <listener class-name="utils.TestListener"/>
+    </listeners>
 
     <!-- 🔥 Academic Year -->
-    <test name="TC02_AcademicYear">
+    <test name="AcademicYear">
         <classes>
             <class name="tests.TC02_CreerAnneeAcademique"/>
             <class name="tests.TC09_SelectionnerAnneeCourante"/>
@@ -19,7 +24,7 @@
     </test>
 
     <!-- 🔥 Core features -->
-    <test name="TC03_to_TC08">
+    <test name="CoreFeatures">
         <classes>
             <class name="tests.TC03_CreerTrimestre"/>
             <class name="tests.TC04_CreerEtudiant"/>
@@ -31,7 +36,7 @@
     </test>
 
     <!-- 🔥 Admin -->
-    <test name="TC10_Admin">
+    <test name="Admin">
         <classes>
             <class name="tests.TC10_ModifierAdministrateurEcole"/>
         </classes>

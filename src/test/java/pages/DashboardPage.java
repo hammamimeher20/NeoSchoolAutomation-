@@ -34,11 +34,32 @@ public class DashboardPage {
             return false;
         }
     }
+    
+    private final By menuCourses =
+            By.xpath("//a[contains(@href,'courses') " +
+                     "and not(contains(@href,'create'))]");
+
+    public void cliquerSurCourses() {
+        wait.until(ExpectedConditions.elementToBeClickable(
+                menuCourses)).click();
+        System.out.println(" Menu cliqué: Courses");
+    }
 
     
     public void clickMenu(String menu) {
-        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(menuItem(menu)));
-        element.click();
+
+        // attendre que tout modal soit fermé
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(
+            By.xpath("//div[contains(@class,'fi-modal') or contains(@x-ref,'modalContainer')]")
+        ));
+
+        WebElement element = wait.until(
+            ExpectedConditions.elementToBeClickable(menuItem(menu))
+        );
+
+        ((JavascriptExecutor) driver)
+            .executeScript("arguments[0].click();", element);
+
         System.out.println(" Menu cliqué: " + menu);
     }
 

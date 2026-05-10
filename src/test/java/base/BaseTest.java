@@ -53,11 +53,13 @@ public class BaseTest {
     // @BeforeMethod s'exécute avant chaque test
     @BeforeMethod
     public void setUp() {
-        // WebDriverManager gère automatiquement le téléchargement du driver Chrome
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--remote-debugging-port=0");
         driver = new ChromeDriver(options);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get(baseUrl);

@@ -3,15 +3,15 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="tests.TC05_CreerEnseignant">
+      <class name="tests.TC06_CreerNiveau">
         <methods>
           <include name="setUp"/>
           <include name="tearDown"/>
+          <include name="TC06_creerNiveau"/>
           <include name="beforeSuite"/>
           <include name="afterSuite"/>
-          <include name="TC05_creerEnseignant"/>
         </methods>
-      </class> <!-- tests.TC05_CreerEnseignant -->
+      </class> <!-- tests.TC06_CreerNiveau -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

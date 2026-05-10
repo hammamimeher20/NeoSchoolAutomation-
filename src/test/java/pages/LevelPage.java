@@ -18,11 +18,24 @@ public class LevelPage {
     }
 
     
-    private final By BouttonNewLevel = By.xpath("//button[contains(text(),'New Levels')]");
-    private final By ChampName       = By.id("name");
-    private final By BouttonCreate   = By.xpath("//button[contains(text(),'Create')]");
+    private final By BouttonNewLevel = By.xpath("//a[contains(@href,'levels/create')]");
+    private final By ChampName     = By.id("data.name");
+    private final By BouttonCreate = By.xpath("//button[contains(@class,'fi-ac-btn-action')]");
     private final By MessageCreated  = By.xpath("//*[contains(text(),'Created')]");
     private final By MessageErreur   = By.xpath("//*[contains(@class,'error') or contains(@class,'invalid')]");
+    
+    public void fermerPopupSiAffiche() {
+        try {
+            Thread.sleep(2000);
+            driver.findElement(By.tagName("body")).sendKeys(
+                org.openqa.selenium.Keys.ESCAPE
+            );
+            Thread.sleep(500);
+            System.out.println("Popup fermé avec Escape ✅");
+        } catch (Exception e) {
+            System.out.println("Popup non affiché");
+        }
+    }
 
    
     public void cliquerSurNewLevel() {

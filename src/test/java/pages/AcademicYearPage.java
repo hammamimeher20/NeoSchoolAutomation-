@@ -1,6 +1,7 @@
  package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -148,4 +149,44 @@ public class AcademicYearPage {
     public boolean isAnneeSwitchee() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(banniereCourante)).isDisplayed();
     }
+   
+    
+    public void setAcademicYearAsCurrent(String annee) {
+
+        By bouton = By.xpath(
+            "//tr[.//span[normalize-space()='" + annee + "']]" +
+            "//span[contains(text(),'Set as Current')]/ancestor::button"
+        );
+
+        try {
+            WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(bouton));
+            ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", btn);
+        } catch (Exception e) {
+            System.out.println(annee + " déjà courante ou bouton absent");
+        }
+
+        // ← TOUJOURS fermer le modal s'il est ouvert
+        try {
+            WebElement confirm = new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.elementToBeClickable(
+                    By.xpath("//button[normalize-space(text())='Confirm']")));
+            ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", confirm);
+
+            // attendre fermeture modal
+            new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.invisibilityOfElementLocated(
+                    By.xpath("//button[normalize-space(text())='Confirm']")));
+        } catch (Exception e) {
+            System.out.println("Modal non affiché");
+        }
+
+        // attendre stabilisation page
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+            .until(d -> ((JavascriptExecutor) d)
+                .executeScript("return document.readyState").equals("complete"));
+    }
+    
 }
