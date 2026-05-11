@@ -26,64 +26,78 @@ public class ClassPage {
         );
     }
 
+    // ================= LOCATORS =================
+
     private final By BouttonNewClass =
             By.xpath("//a[contains(@href,'academic-classes/create')]");
 
     private final By ChampLevel =
             By.id("data.level_id");
 
-    private final By ChampName = By.xpath(
-    	    "//input[@type='text' and not(@disabled) and not(@readonly)]"
-    	);
+    // LOCATOR STABLE
+    private final By ChampName =
+            By.id("data.name");
 
     private final By BouttonCreate =
-    	    By.xpath("//button[.//span[normalize-space()='Create']]");
+            By.xpath("//button[.//span[contains(text(),'Create')]]");
 
+    // TOAST SUCCESS
     private final By MessageCreated =
-            By.xpath(
-                    "//*[contains(text(),'success') "
-                            + "or contains(text(),'Created') "
-                            + "or contains(@class,'success')]"
-            );
+            By.xpath("//*[contains(text(),'Created')]");
 
     private final By MessageErreur =
             By.xpath(
-                    "//*[contains(@class,'fi-fo-field-wrp-error') "
-                            + "or contains(@class,'text-danger') "
+                    "//*[contains(@class,'error') "
+                            + "or contains(@class,'danger') "
                             + "or contains(@class,'validation')]"
             );
 
-    private final By MessageCourseErreur =
-            By.xpath(
-                    "//*[contains(text(),'No courses linked')]"
-            );
+    // ================= ACTIONS =================
 
     public void cliquerSurNewClass() {
 
-        // fermer sidebar overlay si présente
         try {
+
             WebElement overlay = driver.findElement(
-                By.cssSelector(".fi-sidebar-close-overlay"));
+                    By.cssSelector(".fi-sidebar-close-overlay"));
+
             if (overlay.isDisplayed()) {
+
                 ((JavascriptExecutor) driver)
-                    .executeScript("arguments[0].click();", overlay);
+                        .executeScript("arguments[0].click();", overlay);
             }
+
         } catch (Exception ignored) {}
 
         WebElement btn = wait.until(
-            ExpectedConditions.presenceOfElementLocated(BouttonNewClass));
+                ExpectedConditions.elementToBeClickable(
+                        BouttonNewClass
+                )
+        );
+
         ((JavascriptExecutor) driver)
-            .executeScript("arguments[0].click();", btn);
+                .executeScript("arguments[0].click();", btn);
+
+        System.out.println("Bouton New Class cliqué");
     }
 
     public void entrerNom(String valeur) {
+
         WebElement champ = wait.until(
-                ExpectedConditions.elementToBeClickable(ChampName));
-            champ.click();
-            champ.clear();
-            champ.sendKeys(valeur);
-            System.out.println("VALEUR DANS CHAMP: " + champ.getAttribute("value"));
-        }
+                ExpectedConditions.visibilityOfElementLocated(
+                        ChampName
+                )
+        );
+
+        champ.clear();
+
+        champ.sendKeys(valeur);
+
+        System.out.println(
+                "VALEUR DANS CHAMP: "
+                        + champ.getAttribute("value")
+        );
+    }
 
     public void selectionnerNiveau(String niveau) {
 
@@ -96,18 +110,62 @@ public class ClassPage {
         Select dropdown = new Select(select);
 
         dropdown.selectByVisibleText(niveau);
+
+        // IMPORTANT POUR LIVEWIRE
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].dispatchEvent(new Event('change'))",
+                select
+        );
+
+        System.out.println("Niveau sélectionné : " + niveau);
     }
 
-    
+    public void cliquerSurCreate() {
 
-    	public void cliquerSurCreate() {
-    	    WebElement btn = wait.until(
-    	        ExpectedConditions.elementToBeClickable(BouttonCreate));
-    	    ((JavascriptExecutor) driver)
-    	        .executeScript("arguments[0].scrollIntoView({block:'center'});", btn);
-    	    ((JavascriptExecutor) driver)
-    	        .executeScript("arguments[0].click();", btn);
-    	}
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        BouttonCreate
+                )
+        );
+
+        ((JavascriptExecutor) driver)
+                .executeScript(
+                        "arguments[0].scrollIntoView({block:'center'});",
+                        btn
+                );
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", btn);
+
+        System.out.println("Bouton Create cliqué");
+    }
+
+    // ================= VALIDATIONS =================
+
+    public boolean isMessageCreatedAffiche() {
+
+        try {
+
+            WebElement message = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            MessageCreated
+                    )
+            );
+
+            System.out.println(
+                    "MESSAGE TROUVÉ : "
+                            + message.getText()
+            );
+
+            return message.isDisplayed();
+
+        } catch (Exception e) {
+
+            System.out.println("Toast Created introuvable");
+
+            return false;
+        }
+    }
 
     public boolean isMessageErreurAffiche() {
 
@@ -124,36 +182,5 @@ public class ClassPage {
             return false;
         }
     }
-
-    public boolean isCourseErrorDisplayed() {
-
-        try {
-
-            return wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            MessageCourseErreur
-                    )
-            ).isDisplayed();
-
-        } catch (Exception e) {
-
-            return false;
-        }
-    }
-
-    public boolean isMessageCreatedAffiche() {
-
-        try {
-
-            return wait.until(
-                    ExpectedConditions.visibilityOfElementLocated(
-                            MessageCreated
-                    )
-            ).isDisplayed();
-
-        } catch (Exception e) {
-
-            return false;
-        }
-    }
+    
 }
